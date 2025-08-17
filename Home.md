@@ -1,12 +1,15 @@
  Blaze Network 
 1. Introduction
+
 This documentation describes the architecture and configuration of the Blaze network — an enterprise-grade infrastructure designed to support two locations (Office 1 and Office 2). The network is built to provide VLAN segmentation, advanced security, redundancy, and WAN connectivity. Devices include routers (R1-EDGE, R2-EDGE), a firewall (ASA), distribution switches (MS1, MS2, MS3), access switches (S1–S7, SW), and essential infrastructure servers.
 
 2. Network Architecture
+
 Office 1: Includes R1-EDGE, ASA, MS1, MS2, S1–S5, and SW, organized in hierarchical layers (access, distribution, core).
 Office 2: Includes R2-EDGE, MS3, S6, and S7, with VLANs for Sales and Marketing.
 
 2.1 General Topology
+
 Edge Layer: R1-EDGE and R2-EDGE connect to the ISP (203.0.113.1/30 and 203.0.113.5/30), managing NAT and VPN.
 
 ASA Firewall: Controls LAN↔WAN traffic using security levels (inside1: 100, inside2: 50, outside: 0).
@@ -16,6 +19,7 @@ Distribution Layer: MS1, MS2 (Office 1) and MS3 (Office 2) manage VLANs and inte
 Access Layer: S1–S5 and SW (Office 1), S6–S7 (Office 2) connect end-user devices (PCs, printers, servers, etc.).
 
 2.2 VLANs and Subnets
+
 Office 1:
 
 VLAN 10 (Guest): 192.168.1.0/27
@@ -39,6 +43,7 @@ VLAN 80 (Marketing): 172.16.1.32/27
 Each VLAN is configured with an SVI on the corresponding MS switch. VLANs 10–60 are redundant using HSRP.
 
 2.3 Connectivity
+
 Office 1:
 
 R1-EDGE ↔ ASA (10.0.1.10/30)
